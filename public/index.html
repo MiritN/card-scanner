@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚽ סורק קלפים של תומר</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- כותרת -->
+    <header>
+      <div class="logo">⚽</div>
+      <h1>סורק קלפים</h1>
+      <p class="subtitle">הפרויקט של תומר</p>
+    </header>
+
+    <!-- אזור סריקה -->
+    <main>
+      <div class="scan-area" id="scanArea">
+        <div class="upload-zone" id="uploadZone">
+          <div class="camera-icon">📸</div>
+          <p class="upload-text">צלם או העלה קלף</p>
+          <p class="upload-hint">לחץ כאן לבחירת תמונה</p>
+          <input type="file" id="fileInput" accept="image/*" capture="environment">
+        </div>
+
+        <!-- תצוגה מקדימה -->
+        <div class="preview-container" id="previewContainer" style="display:none">
+          <img id="preview" src="" alt="קלף שנבחר">
+          <button class="scan-btn" id="scanBtn">🔍 זהה את הקלף!</button>
+          <button class="reset-btn" id="resetBtn">↩️ בחר קלף אחר</button>
+        </div>
+      </div>
+
+      <!-- טעינה -->
+      <div class="loading" id="loading" style="display:none">
+        <div class="spinner">⚽</div>
+        <p>מזהה את הקלף...</p>
+      </div>
+
+      <!-- תוצאות -->
+      <div class="result-card" id="resultCard" style="display:none">
+        <div class="result-header">
+          <span class="result-emoji">🃏</span>
+          <h2 id="playerName">שם השחקן</h2>
+          <p id="teamName">שם הקבוצה</p>
+        </div>
+
+        <div class="result-details">
+          <div class="detail-row">
+            <span class="detail-label">📅 עונה</span>
+            <span class="detail-value" id="season">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">📦 סדרה</span>
+            <span class="detail-value" id="series">-</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">⭐ סוג</span>
+            <span class="detail-value" id="cardType">-</span>
+          </div>
+        </div>
+
+        <div class="price-section">
+          <div class="rarity-badge" id="rarityBadge">נדיר</div>
+          <div class="price-label">💰 ערך הקלף</div>
+          <div class="price-range">
+            <span id="priceMin">0</span>
+            <span class="price-separator">–</span>
+            <span id="priceMax">0</span>
+            <span id="priceCurrency">₪</span>
+          </div>
+        </div>
+
+        <button class="reset-btn" id="resetBtn2">🔄 סרוק קלף נוסף</button>
+      </div>
+
+      <!-- שגיאה -->
+      <div class="error-card" id="errorCard" style="display:none">
+        <p>😕 לא הצלחנו לזהות את הקלף. נסה שוב עם תמונה ברורה יותר.</p>
+        <button class="reset-btn" id="resetBtn3">נסה שוב</button>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>פותח על ידי תומר 🌟</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

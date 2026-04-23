@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "player": "Jack Grealish",
+      "team": "Manchester City",
+      "series": "Match Attax",
+      "season": "2022-23",
+      "type": "Man of the Match Signature Style",
+      "cardNumber": "424",
+      "price": { "min": 15, "max": 60, "currency": "₪", "rarity": "נדיר" }
+    },
+    {
+      "player": "Lionel Messi",
+      "team": "Paris Saint-Germain",
+      "series": "Match Attax",
+      "season": "2022-23",
+      "type": "Man of the Match",
+      "price": { "min": 50, "max": 200, "currency": "₪", "rarity": "מאוד נדיר" }
+    },
+    {
+      "player": "Cristiano Ronaldo",
+      "team": "Al Nassr",
+      "series": "Match Attax",
+      "season": "2022-23",
+      "type": "Man of the Match",
+      "price": { "min": 40, "max": 180, "currency": "₪", "rarity": "מאוד נדיר" }
+    },
+    {
+      "player": "Kylian Mbappe",
+      "team": "Paris Saint-Germain",
+      "series": "Match Attax",
+      "season": "2022-23",
+      "type": "Man of the Match",
+      "price": { "min": 30, "max": 120, "currency": "₪", "rarity": "נדיר" }
+    },
+    {
+      "player": "Erling Haaland",
+      "team": "Manchester City",
+      "series": "Match Attax",
+      "season": "2022-23",
+      "type": "Man of the Match",
+      "price": { "min": 25, "max": 100, "currency": "₪", "rarity": "נדיר" }
+    },
+    {
+      "player": "Vinicius Junior",
+      "team": "Real Madrid",
+      "series": "Match Attax",
+      "season": "2022-23",
+      "type": "Man of the Match",
+      "price": { "min": 20, "max": 80, "currency": "₪", "rarity": "נדיר" }
+    }
+  ]
+}

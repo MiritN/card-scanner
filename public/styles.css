@@ -1,0 +1,290 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  color: white;
+  direction: rtl;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* כותרת */
+header {
+  text-align: center;
+  padding: 30px 0 20px;
+}
+
+.logo {
+  font-size: 60px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f7971e, #ffd200);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 10px 0 5px;
+}
+
+.subtitle {
+  color: #a0aec0;
+  font-size: 0.9rem;
+}
+
+/* אזור סריקה */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.upload-zone {
+  background: rgba(255,255,255,0.05);
+  border: 2px dashed rgba(247, 151, 30, 0.5);
+  border-radius: 20px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.upload-zone:hover {
+  border-color: #f7971e;
+  background: rgba(247, 151, 30, 0.1);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.camera-icon {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.upload-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.upload-hint {
+  color: #a0aec0;
+  font-size: 0.85rem;
+}
+
+/* תצוגה מקדימה */
+.preview-container {
+  text-align: center;
+}
+
+.preview-container img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* כפתורים */
+.scan-btn {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #1a1a2e;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 10px;
+  transition: transform 0.2s;
+}
+
+.scan-btn:hover {
+  transform: scale(1.03);
+}
+
+.reset-btn {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px;
+  padding: 10px 30px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* טעינה */
+.loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  font-size: 50px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* כרטיס תוצאה */
+.result-card {
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.result-emoji {
+  font-size: 40px;
+}
+
+.result-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 10px 0 5px;
+  background: linear-gradient(90deg, #f7971e, #ffd200);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.result-header p {
+  color: #a0aec0;
+}
+
+.result-details {
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.detail-label {
+  color: #a0aec0;
+  font-size: 0.9rem;
+}
+
+.detail-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+  max-width: 60%;
+}
+
+/* מחיר */
+.price-section {
+  background: linear-gradient(135deg, rgba(247,151,30,0.15), rgba(255,210,0,0.15));
+  border: 1px solid rgba(247,151,30,0.3);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.rarity-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #1a1a2e;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.price-label {
+  font-size: 0.9rem;
+  color: #a0aec0;
+  margin-bottom: 8px;
+}
+
+.price-range {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffd200;
+}
+
+.price-separator {
+  margin: 0 8px;
+  color: #a0aec0;
+}
+
+/* שגיאה */
+.error-card {
+  background: rgba(255, 100, 100, 0.1);
+  border: 1px solid rgba(255,100,100,0.3);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+}
+
+.error-card p {
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+/* פוטר */
+footer {
+  text-align: center;
+  padding: 20px 0;
+  color: #4a5568;
+  font-size: 0.85rem;
+}
