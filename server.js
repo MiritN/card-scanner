@@ -1,36 +1,66 @@
-// טעינת משתני סביבה מהקובץ .env
-const fs = require('fs');
-const envPath = require('path').join(__dirname, '.env');
-if (fs.existsSync(envPath)) {
-  const envContent = fs.readFileSync(envPath, 'utf8');
-  envContent.split('\n').forEach(line => {
-    const [key, ...val] = line.split('=');
-    if (key && val.length) process.env[key.trim()] = val.join('=').trim();
-  });
-}
 const express = require('express');
 const multer = require('multer');
 const Anthropic = require('@anthropic-ai/sdk');
 const path = require('path');
+const fs = require('fs');
+
+// טעינת .env אם קיים (לפיתוח מקומי)
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath)) {
+  const envContent = fs.readFileSync(envPath, 'utf8');
+  envContent.split('\n').forEach(line => {
+    const trimmed = line.trim();
+    if (trimmed && !trimmed.startsWith('#')) {
+      const eqIndex = trimmed.indexOf('=');
+      if (eqIndex > 0) {
+        const key = trimmed.substring(0, eqIndex).trim();
+        const val = trimmed.substring(eqIndex + 1).trim();
+        if (!process.env[key]) process.env[key] = val;
+      }
+    }
+  });
+}
 
 const app = express();
-const upload = multer({ dest: 'uploads/' });
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-app.use(express.static('public'));
+// יצירת תיקיית uploads אם לא קיימת
+const uploadsDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir);
+
+const upload = multer({ dest: uploadsDir });
+
+// טעינת מסד הנתונים
+let cardsDB = { cards: [] };
+try {
+  cardsDB = JSON.parse(fs.readFileSync(path.join(__dirname, 'cards-db.json'), 'utf8'));
+} catch (e) {
+  console.log('cards-db.json לא נמצא, ממשיך בלי מסד נתונים');
+}
+
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
-// טעינת מסד נתוני הקלפים
-const cardsDB = JSON.parse(fs.readFileSync('./cards-db.json', 'utf8'));
+// health check לRailway
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 app.post('/scan', upload.single('card'), async (req, res) => {
   try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: 'לא הועלתה תמונה' });
+    }
+
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+    if (!apiKey) {
+      return res.status(500).json({ success: false, error: 'מפתח API חסר' });
+    }
+
+    const client = new Anthropic({ apiKey });
+
     const imagePath = req.file.path;
     const imageData = fs.readFileSync(imagePath);
     const base64Image = imageData.toString('base64');
-    const mimeType = req.file.mimetype;
+    const mimeType = req.file.mimetype || 'image/jpeg';
 
-    // שליחה ל-Claude לזיהוי
     const response = await client.messages.create({
       model: 'claude-opus-4-5',
       max_tokens: 1024,
@@ -67,48 +97,37 @@ app.post('/scan', upload.single('card'), async (req, res) => {
       }]
     });
 
-    // ניקוי הקובץ הזמני
-    fs.unlinkSync(imagePath);
+    // ניקוי קובץ זמני
+    try { fs.unlinkSync(imagePath); } catch (e) {}
 
-    // פירוש התשובה
     const text = response.content[0].text;
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) throw new Error('לא ניתן לזהות את הקלף');
 
     const cardInfo = JSON.parse(jsonMatch[0]);
-
-    // חיפוש ערך במסד הנתונים
     const priceInfo = findCardPrice(cardInfo);
 
-    res.json({
-      success: true,
-      card: cardInfo,
-      price: priceInfo
-    });
+    res.json({ success: true, card: cardInfo, price: priceInfo });
 
   } catch (error) {
-    console.error('שגיאה:', error);
+    console.error('שגיאה:', error.message);
     res.status(500).json({ success: false, error: error.message });
   }
 });
 
 function findCardPrice(cardInfo) {
-  // חיפוש לפי שחקן וסוג
-  const player = cardInfo.player?.toLowerCase() || '';
-  const type = cardInfo.type?.toLowerCase() || '';
-  const series = cardInfo.series?.toLowerCase() || '';
+  const player = (cardInfo.player || '').toLowerCase();
+  const type = (cardInfo.type || '').toLowerCase();
+  const series = (cardInfo.series || '').toLowerCase();
 
   for (const card of cardsDB.cards) {
-    if (player.includes(card.player.toLowerCase()) ||
-        card.player.toLowerCase().includes(player)) {
-      if (type.includes(card.type.toLowerCase()) ||
-          series.includes(card.series.toLowerCase())) {
+    if (player.includes(card.player.toLowerCase()) || card.player.toLowerCase().includes(player)) {
+      if (type.includes(card.type.toLowerCase()) || series.includes(card.series.toLowerCase())) {
         return card.price;
       }
     }
   }
 
-  // תמחור לפי סוג קלף אם לא נמצא במסד
   if (type.includes('man of the match') && type.includes('signature')) {
     return { min: 15, max: 60, currency: '₪', rarity: 'נדיר' };
   } else if (type.includes('man of the match')) {
